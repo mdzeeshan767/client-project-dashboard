@@ -1,0 +1,38 @@
+# Dependencies
+node_modules/
+server/node_modules/
+
+# Environment variables
+.env
+.env.*
+server/.env
+server/.env.*
+
+# Build output
+dist/
+server/dist/
+build/
+
+# Logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+pnpm-debug.log*
+
+# OS files
+.DS_Store
+Thumbs.db
+# Local/tool-generated files
+server/cookies.txt
+server/.agents/
+server/.claude/
+server/.cursor/
+server/.devin/
+
+# IDE
+.vscode/
+.idea/
+
+# Prisma local/generated files
+server/prisma/*.db
+server/prisma/*.db-journal
