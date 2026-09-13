@@ -1,75 +1,184 @@
-# React + TypeScript + Vite
+# ClientFlow — Client Project Management Dashboard
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A full-stack project management dashboard designed to help teams manage clients, projects, tasks, users, schedules, reports, and workspace activity from a centralized platform.
 
-Currently, two official plugins are available:
+ClientFlow provides role-based dashboards for Administrators, Project Managers, and Developers with secure authentication and a PostgreSQL-backed API.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+---
 
-## React Compiler
+## Overview
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+ClientFlow is a modern full-stack web application built to simulate a real-world project management platform.
 
-## Expanding the ESLint configuration
+The application allows teams to:
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+- Create and manage projects
+- Create, assign, and track tasks
+- Monitor project and task progress
+- Manage users and roles
+- View project and task schedules
+- Analyze workspace performance through reports
+- Track recent workspace activity
+- Provide different capabilities based on user roles
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+The project follows a modular architecture with a React frontend and an Express/Prisma backend.
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+---
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+## Features
 
-```
+### Dashboard
 
-You can also install [eslint-plugin-react-x](https://npmx.dev/package/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://npmx.dev/package/eslint-plugin-react-dom) for React-specific lint rules:
+- Workspace overview
+- Project statistics
+- Task statistics
+- Progress tracking
+- Role-aware dashboard experience
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+### Project Management
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+- Create projects
+- Update project information
+- Delete projects
+- Assign Project Managers
+- Track project status
+- Manage project start and end dates
 
-```
+### Task Management
+
+- Create tasks
+- Assign tasks to developers
+- Update task status
+- Set task priority
+- Add task descriptions
+- Set due dates
+- Associate tasks with projects
+- Delete tasks
+
+### Calendar
+
+- Project schedules
+- Task due dates
+- Monthly calendar navigation
+- Today navigation
+- Event details
+
+### Reports
+
+- Total projects
+- Total tasks
+- Completed tasks
+- Task completion rate
+- Task status breakdown
+- Task priority breakdown
+- Project status overview
+
+### Activity
+
+- Workspace activity timeline
+- Project activity
+- Task activity
+- Activity filtering
+- Recent activity tracking
+
+### User Management
+
+Administrators can:
+
+- Create users
+- Update users
+- Delete users
+- Assign roles
+- View registered users
+- View developers
+
+### Role-Based Access Control
+
+ClientFlow supports three user roles:
+
+| Role | Access |
+|------|--------|
+| **ADMIN** | User management, Admin Panel, workspace features |
+| **PM** | PM Dashboard, project/task management, workspace features |
+| **DEVELOPER** | Workspace features and assigned development tasks |
+
+Unauthorized users are prevented from accessing protected routes.
+
+---
+
+## Authentication & Security
+
+ClientFlow uses JWT-based authentication with access and refresh tokens.
+
+### Authentication Features
+
+- Login authentication
+- JWT access tokens
+- Refresh token mechanism
+- HTTP-only cookie support for refresh tokens
+- Protected API routes
+- Protected frontend routes
+- Role-based authorization
+- Password hashing with bcrypt
+- Automatic access-token refresh
+- Secure logout handling
+
+The frontend automatically attempts to refresh an expired access token before requiring the user to log in again.
+
+---
+
+## Tech Stack
+
+### Frontend
+
+- React
+- TypeScript
+- React Router
+- Zustand
+- Vite
+- CSS
+
+### Backend
+
+- Node.js
+- Express
+- TypeScript
+- JWT
+- bcrypt
+- Cookie Parser
+- CORS
+
+### Database
+
+- PostgreSQL
+- Prisma ORM
+
+### Development Tools
+
+- Git
+- GitHub
+- VS Code
+- npm
+
+---
+
+## Architecture
+
+```text
+                         ClientFlow
+                             |
+             +---------------+---------------+
+             |                               |
+         Frontend                         Backend
+             |                               |
+      React + TypeScript              Node.js + Express
+             |                               |
+       React Router                    REST API Routes
+             |                               |
+          Zustand                    Controllers / Middleware
+             |                               |
+             +---------------+---------------+
+                             |
+                           Prisma
+                             |
+                         PostgreSQL
