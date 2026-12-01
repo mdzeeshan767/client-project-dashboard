@@ -1,8 +1,5 @@
-import {
-  FormEvent,
-  useEffect,
-  useState,
-} from "react";
+import type { FormEvent } from "react";
+import { useEffect, useState } from "react";
 
 import {
   createProjectApi,
@@ -101,7 +98,9 @@ const Projects = () => {
       setLoading(true);
       setError("");
 
-      const data = await getProjectsApi();
+      const data = (await getProjectsApi()) as {
+        projects?: Project[];
+      };
 
       setProjects(data.projects || []);
     } catch (error) {
@@ -122,7 +121,9 @@ const Projects = () => {
 
   const loadManagers = async () => {
     try {
-      const data = await getUsersApi();
+      const data = (await getUsersApi()) as {
+        users?: User[];
+      };
 
       const projectManagers = (
         data.users || []
@@ -364,8 +365,9 @@ const Projects = () => {
       setLoadingDetails(true);
       setError("");
 
-      const data =
-        await getProjectApi(projectId);
+      const data = (await getProjectApi(
+        projectId
+      )) as { project: Project };
 
       setSelectedProject(
         data.project

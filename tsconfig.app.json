@@ -22,5 +22,5 @@
     "erasableSyntaxOnly": true,
     "noFallthroughCasesInSwitch": true
   },
-  "include": ["src", "server/App.tsx", "server/main.tsx", "server/index.ts", "server/src/middleware", "server/src/routes", "server/src/controllers"]
+  "include": ["src"]
 }

@@ -1,8 +1,8 @@
 import {
-  FormEvent,
   useEffect,
   useState,
 } from "react";
+import type { FormEvent } from "react";
 
 import {
   createUserApi,
@@ -45,7 +45,7 @@ const Users = () => {
       setLoading(true);
       setError("");
 
-      const data = await getUsersApi();
+      const data = await getUsersApi() as { users?: User[] };
 
       setUsers(data.users || []);
     } catch (error) {

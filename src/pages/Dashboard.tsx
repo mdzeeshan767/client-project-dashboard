@@ -24,8 +24,8 @@ const Dashboard = () => {
             getTasksApi(),
           ]);
 
-        setProjects(projectData.projects || []);
-        setTasks(taskData.tasks || []);
+        setProjects((projectData as { projects?: Project[] }).projects || []);
+        setTasks((taskData as { tasks?: Task[] }).tasks || []);
       } catch (error) {
         console.error("Failed to load dashboard:", error);
       } finally {

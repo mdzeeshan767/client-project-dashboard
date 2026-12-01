@@ -47,19 +47,34 @@ function AdminDashboard() {
         setProjects(
           Array.isArray(projectsData)
             ? projectsData
-            : projectsData.projects || []
+            : projectsData &&
+                typeof projectsData === "object" &&
+                "projects" in projectsData &&
+                Array.isArray(projectsData.projects)
+              ? projectsData.projects
+              : []
         );
 
         setTasks(
           Array.isArray(tasksData)
             ? tasksData
-            : tasksData.tasks || []
+            : tasksData &&
+                typeof tasksData === "object" &&
+                "tasks" in tasksData &&
+                Array.isArray(tasksData.tasks)
+              ? tasksData.tasks
+              : []
         );
 
         setUsers(
           Array.isArray(usersData)
             ? usersData
-            : usersData.users || []
+            : usersData &&
+                typeof usersData === "object" &&
+                "users" in usersData &&
+                Array.isArray(usersData.users)
+              ? usersData.users
+              : []
         );
       } catch (err) {
         console.error("Dashboard loading error:", err);

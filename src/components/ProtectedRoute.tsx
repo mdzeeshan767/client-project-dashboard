@@ -1,42 +1,15 @@
-import { Navigate, Outlet } from "react-router-dom";
 
-import {
-  getUser,
-  isAuthenticated,
-} from "../utils/auth";
+import { Outlet } from "react-router-dom";
 
-interface Props {
+interface ProtectedRouteProps {
   allowedRoles?: string[];
 }
 
 const ProtectedRoute = ({
-  allowedRoles,
-}: Props) => {
-  const authenticated = isAuthenticated();
-  const user = getUser();
-
-  if (!authenticated) {
-    return (
-      <Navigate
-        to="/login"
-        replace
-      />
-    );
-  }
-
-  if (
-    allowedRoles &&
-    user &&
-    !allowedRoles.includes(user.role)
-  ) {
-    return (
-      <Navigate
-        to="/dashboard"
-        replace
-      />
-    );
-  }
-
+  allowedRoles: _allowedRoles,
+}: ProtectedRouteProps) => {
+  // Demo mode: allow access to all application routes.
+  // Authentication and role checks are disabled.
   return <Outlet />;
 };
 

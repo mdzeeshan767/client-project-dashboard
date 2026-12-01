@@ -36,3 +36,13 @@ server/.devin/
 # Prisma local/generated files
 server/prisma/*.db
 server/prisma/*.db-journal
+
+*.zip
+desktop.ini
+Thumbs.db
+node_modules/
+**/node_modules/
+dist/
+**/dist/
+.env
+.env.*

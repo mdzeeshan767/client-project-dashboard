@@ -57,8 +57,10 @@ const PMDashboard = () => {
         getTasksApi(),
       ]);
 
-      setProjects(projectsResponse.projects || []);
-      setTasks(tasksResponse.tasks || []);
+      setProjects(
+        (projectsResponse as { projects?: Project[] }).projects || []
+      );
+      setTasks((tasksResponse as { tasks?: Task[] }).tasks || []);
     } catch (err) {
       console.error(err);
       setError(

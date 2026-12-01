@@ -30,8 +30,10 @@ const Reports = () => {
           getTasksApi(),
         ]);
 
-        setProjects(projectsData.projects || []);
-        setTasks(tasksData.tasks || []);
+        setProjects(
+          (projectsData as { projects?: Project[] }).projects || []
+        );
+        setTasks((tasksData as { tasks?: Task[] }).tasks || []);
       } catch (err) {
         setError(
           err instanceof Error

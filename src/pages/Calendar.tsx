@@ -66,7 +66,10 @@ const Calendar = () => {
         await Promise.all([
           getProjectsApi(),
           getTasksApi(),
-        ]);
+        ]) as [
+          { projects?: CalendarProject[] },
+          { tasks?: CalendarTask[] },
+        ];
 
       setProjects(projectsData.projects || []);
       setTasks(tasksData.tasks || []);
